@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827"><meta name="description" content="HAZEL TORCH — LED and screen flashlight">
+  <title>HAZEL TORCH</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topbar"><a class="brand" href="#"><span class="mark">✦</span> HAZEL <b>TORCH</b></a><button class="theme-btn" id="themeBtn" aria-label="Toggle theme">☼</button></header>
+    <section class="hero"><p class="eyebrow"><i></i> LIGHT WHEN YOU NEED IT</p><h1>Your light.<br><em>One tap away.</em></h1><p class="intro">A simple torch for your phone, with LED and screen light modes.</p></section>
+    <section class="card">
+      <nav class="tabs"><button class="tab active" id="ledTab" aria-selected="true">▣ &nbsp; LED TORCH</button><button class="tab" id="screenTab" aria-selected="false">▤ &nbsp; SCREEN</button></nav>
+      <div class="display"><div class="glow" id="glow"><button class="power" id="powerBtn"><span>⏻</span><small id="powerLabel">TAP TO LIGHT</small></button></div><p class="state" id="stateText">TORCH IS OFF</p><p class="hint" id="hint">Use your phone's camera light.</p></div>
+      <div class="controls"><div class="control-head"><label for="brightness">SCREEN BRIGHTNESS</label><output id="brightnessValue">100%</output></div><input id="brightness" type="range" min="10" max="100" value="100"><div class="range-labels"><span>LOW</span><span>HIGH</span></div><div class="actions"><button id="fullscreenBtn">⛶ &nbsp; Full screen</button><button id="sosBtn">⌁ &nbsp; SOS mode</button></div></div>
+    </section>
+    <p class="message" id="message" role="status">Choose a mode and tap the power button.</p>
+    <footer><span>HAZEL <b>TORCH</b></span><small>MADE FOR EVERYDAY MOMENTS</small></footer>
+  </main>
+  <div class="screen-light" id="screenLight" aria-hidden="true"><button class="close" id="screenClose" aria-label="Turn off screen torch">×</button><div><strong>✦</strong><b>SCREEN TORCH</b><small>Tap × to turn off</small></div></div>
+  <script src="script.js"></script>
+</body></html>

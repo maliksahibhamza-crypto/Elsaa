@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#fdfbfc" />
+  <title>More</title>
+  <style>
+    :root {
+      --page: #ffffff;
+      --surface: #ffffff;
+      --surface-soft: #fff1f7;
+      --pink: #e65396;
+      --pink-deep: #d94387;
+      --ink: #30242d;
+      --muted: #a49ba2;
+      --line: #f5e5ed;
+      --shadow: 0 10px 28px rgba(230, 83, 150, .075);
+      --radius: 22px;
+    }
+
+    * { box-sizing: border-box; }
+    html { min-height: 100%; scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--page);
+      color: var(--ink);
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .page {
+      width: min(100%, 760px);
+      min-height: 100vh;
+      margin: 0 auto;
+      padding: clamp(24px, 6vw, 48px) clamp(20px, 5vw, 38px) 36px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: clamp(42px, 10vw, 72px);
+    }
+
+    .round-action {
+      width: 46px;
+      height: 46px;
+      display: grid;
+      place-items: center;
+      border: 1px solid #f4e5ec;
+      border-radius: 50%;
+      background: #fffafd;
+      color: #9b8792;
+      box-shadow: 0 5px 18px rgba(230, 83, 150, .055);
+      transition: transform .22s ease, background .22s ease;
+    }
+
+    .round-action:active { transform: scale(.95); }
+    .round-action svg { width: 21px; height: 21px; }
+
+    .heading {
+      position: relative;
+      margin-bottom: 34px;
+    }
+
+    h1 {
+      margin: 0;
+      color: #30242d;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(49px, 12vw, 70px);
+      line-height: .98;
+      font-weight: 700;
+      letter-spacing: -2.5px;
+    }
+
+    .heading p {
+      margin: 13px 0 0;
+      color: #a39aa1;
+      font-size: clamp(16px, 4.5vw, 20px);
+      line-height: 1.5;
+    }
+
+    .heading-heart {
+      display: inline-block;
+      margin-left: 5px;
+      color: var(--pink);
+      font-size: .82em;
+      vertical-align: 8%;
+    }
+
+    .intro-card {
+      min-height: 108px;
+      display: flex;
+      align-items: center;
+      gap: 17px;
+      padding: 19px 20px;
+      margin-bottom: 30px;
+      background: #fffafd;
+      border: 1px solid #f6e5ed;
+      border-radius: 20px;
+      box-shadow: 0 8px 24px rgba(230, 83, 150, .055);
+    }
+
+    .intro-icon, .item-icon {
+      flex: 0 0 auto;
+      display: grid;
+      place-items: center;
+      background: var(--pink-soft);
+      color: var(--pink-deep);
+      border-radius: 17px;
+    }
+
+    .intro-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: #fff0f6;
+    }
+
+    .intro-icon svg { width: 27px; height: 27px; }
+
+    .intro-copy {
+      min-width: 0;
+      padding-left: 16px;
+      border-left: 1px solid #f0cddd;
+    }
+
+    .intro-copy h2 {
+      margin: 0 0 5px;
+      color: #382b34;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(21px, 5vw, 27px);
+      font-weight: 600;
+    }
+
+    .intro-copy p {
+      margin: 0;
+      color: #9d929a;
+      font-size: clamp(13px, 3.6vw, 16px);
+      line-height: 1.45;
+    }
+
+    .section-label {
+      margin: 0 0 13px 4px;
+      color: var(--pink);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+    }
+
+    .menu {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .menu-item {
+      min-height: 82px;
+      display: flex;
+      align-items: center;
+      gap: 17px;
+      padding: 13px 17px;
+      background: var(--surface);
+      border: 1px solid #f3e5ec;
+      border-radius: 19px;
+      box-shadow: 0 6px 20px rgba(230, 83, 150, .045);
+      transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .menu-item:hover {
+      transform: translateY(-2px);
+      border-color: #edc4d7;
+      box-shadow: 0 10px 25px rgba(230, 83, 150, .09);
+    }
+
+    .menu-item:active { transform: scale(.99); }
+
+    .item-icon {
+      width: 53px;
+      height: 53px;
+      border-radius: 16px;
+      background: #fff0f6;
+    }
+
+    .item-icon svg { width: 25px; height: 25px; }
+
+    .item-title {
+      flex: 1;
+      color: #382b34;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 23px;
+      font-weight: 600;
+    }
+
+    .chevron {
+      width: 19px;
+      height: 19px;
+      color: #c18aa3;
+      transition: transform .2s ease;
+    }
+
+    .menu-item:hover .chevron { transform: translateX(3px); }
+
+    .footer {
+      margin-top: auto;
+      padding-top: 52px;
+      text-align: center;
+      color: #a99da5;
+    }
+
+    .footer-divider {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 18px;
+      color: var(--pink);
+      font-size: 21px;
+    }
+
+    .footer-divider::before, .footer-divider::after {
+      content: "";
+      height: 1px;
+      flex: 1;
+      background: #f1e3e9;
+    }
+
+    .footer p {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 17px;
+    }
+
+    .footer .signature {
+      margin-top: 5px;
+      font-size: 15px;
+      font-style: italic;
+      color: #a3949d;
+    }
+
+    @media (min-width: 600px) {
+      .page { padding-top: 42px; }
+      .menu-item { min-height: 90px; padding-inline: 21px; }
+      .item-icon { width: 58px; height: 58px; }
+    }
+
+    @media (max-width: 360px) {
+      .page { padding-inline: 17px; }
+      .intro-card { gap: 13px; padding-inline: 15px; }
+      .intro-copy { padding-left: 12px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <div class="topbar">
+      <a class="round-action" href="javascript:history.back()" aria-label="Go back">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M19 12H5M12 19l-7-7 7-7"/>
+        </svg>
+      </a>
+      <div class="round-action" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#d9a9ba" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20.8 8.8c0 5.2-8.8 10.2-8.8 10.2S3.2 14 3.2 8.8A4.7 4.7 0 0 1 12 6.1a4.7 4.7 0 0 1 8.8 2.7Z"/>
+        </svg>
+      </div>
+    </div>
+
+    <header class="heading">
+      <h1>More <span class="heading-heart">✦</span></h1>
+      <p>Explore your space <span class="heading-heart">♡</span></p>
+    </header>
+
+    <section class="intro-card" aria-label="Introduction">
+      <div class="intro-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m12 2 1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8L12 2Z"/>
+          <path d="m19 16 .8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16Z"/>
+        </svg>
+      </div>
+      <div class="intro-copy">
+        <h2>Explore More</h2>
+        <p>Everything you need, in one place.</p>
+      </div>
+    </section>
+
+    <p class="section-label">Your space</p>
+    <nav class="menu" aria-label="More options">
+      <a class="menu-item" href="notebook.html">
+        <span class="item-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v18H6.5A2.5 2.5 0 0 1 4 17.5v-13Z"/>
+            <path d="M4 6h3M4 11h3M4 16h3M9 6h7M9 10h5"/>
+            <path d="m14.5 14.5 5.2-5.2a1.6 1.6 0 0 1 2.3 2.3l-5.2 5.2-3.2.9.9-3.2Z"/>
+          </svg>
+        </span>
+        <span class="item-title">Notes</span>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m9 18 6-6-6-6"/>
+        </svg>
+      </a>
+    </nav>
+
+    <footer class="footer">
+      <div class="footer-divider"><span>♡</span></div>
+      <p>Made with ♡</p>
+      <p class="signature">A little space of our own</p>
+    </footer>
+  </main>
+
+  <script>
+    // Subtle touch feedback for menu navigation.
+    document.querySelectorAll(".menu-item").forEach((item) => {
+      item.addEventListener("click", () => {
+        item.setAttribute("aria-busy", "true");
+      });
+    });
+  </script>
+</body>
+</html>

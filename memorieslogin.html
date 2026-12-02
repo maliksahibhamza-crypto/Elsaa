@@ -1,403 +1,319 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Secure Memories Access</title>
-
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
-
-*{
-    box-sizing:border-box;
-    margin:0;
-    padding:0;
-}
-
-body{
-    min-height:100vh;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    background:
-        radial-gradient(circle at 20% 20%, #293241, transparent 35%),
-        radial-gradient(circle at 80% 80%, #1d2b2a, transparent 35%),
-        #080b10;
-    color:#eee;
-    font-family:'Inter',sans-serif;
-    overflow:hidden;
-}
-
-.container{
-    width:min(420px,90%);
-    text-align:center;
-}
-
-/* LOADING */
-
-.loading-screen{
-    transition:opacity .7s ease;
-}
-
-.loading-screen.hide{
-    opacity:0;
-    pointer-events:none;
-}
-
-.lock{
-    width:75px;
-    height:75px;
-    border:1px solid rgba(255,255,255,.2);
-    border-radius:50%;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    margin:0 auto 25px;
-    font-size:30px;
-    animation:pulse 1.8s infinite;
-}
-
-@keyframes pulse{
-    0%,100%{
-        box-shadow:0 0 0 rgba(255,255,255,0);
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#e65396">
+  <title>Developer Verification</title>
+  <style>
+    :root {
+      --pink: #e65396;
+      --pink-dark: #d94387;
+      --pink-soft: #fff1f7;
+      --pink-line: #f2c7da;
+      --ink: #30242d;
+      --muted: #a49ba2;
+      --white: #ffffff;
+      --pink-shadow: rgba(230, 83, 150, .18);
     }
-    50%{
-        box-shadow:0 0 35px rgba(255,255,255,.12);
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      min-height: 100%;
+      margin: 0;
     }
-}
 
-.loading-title{
-    font-size:19px;
-    letter-spacing:2px;
-    margin-bottom:8px;
-}
-
-.loading-subtitle{
-    color:#7f8995;
-    font-size:12px;
-}
-
-/* SECURITY BUBBLES */
-
-.messages{
-    height:100px;
-    margin-top:30px;
-    position:relative;
-}
-
-.security-message{
-    position:absolute;
-    left:50%;
-    transform:translateX(-50%);
-    width:max-content;
-    max-width:90%;
-    padding:10px 16px;
-    border:1px solid rgba(255,255,255,.12);
-    border-radius:20px;
-    background:rgba(255,255,255,.05);
-    color:#aeb7c2;
-    font-size:11px;
-    opacity:0;
-    animation:messageShow 2.5s forwards;
-}
-
-.security-message:nth-child(1){
-    animation-delay:.5s;
-}
-
-.security-message:nth-child(2){
-    animation-delay:2.8s;
-}
-
-.security-message:nth-child(3){
-    animation-delay:5.1s;
-}
-
-.security-message:nth-child(4){
-    animation-delay:7.4s;
-}
-
-@keyframes messageShow{
-    0%{
-        opacity:0;
-        transform:translate(-50%,10px);
+    body {
+      background: var(--white);
+      color: var(--ink);
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
     }
-    15%,75%{
-        opacity:1;
-        transform:translate(-50%,0);
+
+    .page {
+      width: 100%;
+      min-height: 100svh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 38px 22px 48px;
     }
-    100%{
-        opacity:0;
-        transform:translate(-50%,-10px);
+
+    .content {
+      width: min(100%, 440px);
+      text-align: center;
     }
-}
 
+    .eyebrow {
+      margin: 0 0 14px;
+      color: var(--pink);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+    }
 
-/* LOGIN */
+    h1 {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(35px, 9vw, 49px);
+      line-height: 1.08;
+      font-weight: 700;
+      letter-spacing: -1.8px;
+    }
 
-.login-screen{
-    display:none;
-    opacity:0;
-    transform:translateY(15px);
-    transition:.7s ease;
-}
+    h1 span {
+      color: var(--pink);
+      font-style: italic;
+      font-weight: 500;
+    }
 
-.login-screen.show{
-    display:block;
-    opacity:1;
-    transform:translateY(0);
-}
+    .subtitle {
+      margin: 15px 0 30px;
+      color: #a39aa1;
+      font-size: 14px;
+      line-height: 1.7;
+    }
 
-.login-icon{
-    font-size:42px;
-    margin-bottom:18px;
-}
+    .fields {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      width: 100%;
+    }
 
-.login-screen h1{
-    font-size:26px;
-    margin-bottom:8px;
-}
+    .answer-field {
+      width: 100%;
+      height: 52px;
+      min-width: 0;
+      border: 1px solid var(--pink-line);
+      border-radius: 13px;
+      background: #fffafd;
+      color: var(--ink);
+      padding: 0 15px;
+      text-align: center;
+      outline: none;
+      font: 500 14px/1.2 Inter, "Segoe UI", Arial, sans-serif;
+      transition: border-color .2s ease, box-shadow .2s ease, background .2s ease;
+    }
 
-.login-screen p{
-    color:#7f8995;
-    font-size:12px;
-    line-height:1.7;
-    margin-bottom:28px;
-}
+    .answer-field::placeholder {
+      color: #b77e9a;
+      opacity: 1;
+      font-size: clamp(10px, 2.8vw, 13px);
+      font-weight: 600;
+      letter-spacing: .05px;
+    }
 
-.pin-box{
-    width:100%;
-    padding:17px;
-    border-radius:14px;
-    border:1px solid rgba(255,255,255,.14);
-    outline:none;
-    background:rgba(255,255,255,.06);
-    color:white;
-    text-align:center;
-    font-size:22px;
-    letter-spacing:10px;
-}
+    .answer-field:focus {
+      background: #fff;
+      border-color: var(--pink);
+      box-shadow: 0 0 0 3px rgba(230, 83, 150, .10);
+    }
 
-.pin-box:focus{
-    border-color:rgba(255,255,255,.35);
-}
+    .choices {
+      margin-top: 25px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 15px;
+      padding: 0 5px;
+    }
 
-.unlock-btn{
-    width:100%;
-    margin-top:13px;
-    padding:14px;
-    border:0;
-    border-radius:14px;
-    background:#e8e8e8;
-    color:#101318;
-    font-weight:600;
-    cursor:pointer;
-}
+    .choice {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      color: #8f858d;
+      font-size: 13px;
+      line-height: 1.4;
+      cursor: pointer;
+      user-select: none;
+      text-align: left;
+    }
 
-.message{
-    min-height:20px;
-    margin-top:16px;
-    font-size:11px;
-}
+    .choice input {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 17px;
+      height: 17px;
+      flex: 0 0 17px;
+      margin: 0;
+      border: 1.5px solid #d8cbd2;
+      border-radius: 5px;
+      background: #fff;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: .18s ease;
+    }
 
-.error{
-    color:#d99b9b;
-}
+    .choice input:checked {
+      border-color: var(--pink);
+      background: var(--pink);
+    }
 
-.success{
-    color:#a7c8ad;
-}
+    .choice input:checked::after {
+      content: "";
+      width: 7px;
+      height: 4px;
+      border-left: 2px solid white;
+      border-bottom: 2px solid white;
+      transform: rotate(-45deg) translateY(-1px);
+    }
 
-.warning{
-    color:#c9b78c;
-}
+    .next-button {
+      width: 100%;
+      height: 52px;
+      margin-top: 25px;
+      border: 0;
+      border-radius: 13px;
+      background: var(--pink);
+      color: #fff;
+      font: 700 14px Inter, "Segoe UI", Arial, sans-serif;
+      letter-spacing: .3px;
+      cursor: pointer;
+      box-shadow: 0 8px 18px var(--pink-shadow);
+      transition: transform .18s ease, background .18s ease, box-shadow .18s ease;
+    }
 
-.footer{
-    margin-top:35px;
-    color:#4f5863;
-    font-size:9px;
-    letter-spacing:1px;
-}
-</style>
+    .next-button:hover {
+      background: var(--pink-dark);
+      box-shadow: 0 10px 22px var(--pink-shadow);
+    }
+
+    .next-button:active { transform: scale(.98); }
+
+    .popup-bubble {
+      display: none;
+      position: relative;
+      margin: 18px auto 0;
+      padding: 13px 16px;
+      width: fit-content;
+      max-width: 100%;
+      border: 1px solid var(--pink-line);
+      border-radius: 14px;
+      background: var(--pink-soft);
+      color: var(--pink-dark);
+      font-size: 13px;
+      line-height: 1.5;
+      box-shadow: 0 7px 18px var(--pink-shadow);
+      animation: bubble-in .22s ease-out;
+    }
+
+    .popup-bubble::before {
+      content: "";
+      position: absolute;
+      top: -7px;
+      left: 50%;
+      width: 12px;
+      height: 12px;
+      background: var(--pink-soft);
+      border-top: 1px solid var(--pink-line);
+      border-left: 1px solid var(--pink-line);
+      transform: translateX(-50%) rotate(45deg);
+    }
+
+    .popup-bubble.show { display: block; }
+
+    @keyframes bubble-in {
+      from { opacity: 0; transform: translateY(6px) scale(.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .footer-note {
+      margin: 28px 0 0;
+      color: #b0a7ae;
+      font-size: 11px;
+      line-height: 1.6;
+    }
+
+    @media (max-width: 360px) {
+      .page { padding-inline: 16px; }
+      .answer-field { height: 50px; padding-inline: 9px; }
+      .answer-field::placeholder { font-size: 10px; }
+      .choices { padding-inline: 2px; }
+    }
+  </style>
 </head>
-
 <body>
+  <main class="page">
+    <section class="content" aria-labelledby="page-title">
+      <p class="eyebrow">A little space, just for you</p>
+      <h1 id="page-title">Developer <span>verification.</span></h1>
+      <p class="subtitle">A few details, just to make sure.</p>
 
-<div class="container">
-
-    <!-- LOADING SCREEN -->
-
-    <div class="loading-screen" id="loadingScreen">
-
-        <div class="lock">🔐</div>
-
-        <div class="loading-title">
-            SECURE ACCESS
+      <form autocomplete="off" onsubmit="return false;">
+        <div class="fields">
+          <input class="answer-field" type="text" placeholder="Username of Developer" aria-label="Username of Developer" spellcheck="false">
+          <input class="answer-field" type="text" placeholder="Full Name Of Developer" aria-label="Full Name Of Developer" spellcheck="false">
+          <input class="answer-field" type="text" placeholder="Developer birthday (dd.mm)" aria-label="Developer birthday (dd.mm)" spellcheck="false">
+          <input class="answer-field" type="text" placeholder="Developer Fvrt Country" aria-label="Developer Fvrt Country" spellcheck="false">
+          <input class="answer-field" type="text" placeholder="Enter The Developer Code (dd.mm)" aria-label="Enter The Developer Code (dd.mm)" spellcheck="false">
         </div>
 
-        <div class="loading-subtitle">
-            Initializing private memory vault...
+        <button class="next-button" type="button" id="next-button">Next</button>
+        <div class="popup-bubble" id="error-popup" role="alert" aria-live="polite">
+          One or more answers are incorrect. Please check and try again.
         </div>
 
-        <div class="messages">
-
-            <div class="security-message">
-                Verifying access environment...
-            </div>
-
-            <div class="security-message">
-                Checking authorization status...
-            </div>
-
-            <div class="security-message">
-                Establishing secure session...
-            </div>
-
-            <div class="security-message">
-                Preparing protected memories...
-            </div>
-
+        <div class="choices" role="group" aria-label="Developer selection">
+          <label class="choice">
+            <input type="checkbox" name="developer-choice">
+            <span>Are U Developer?</span>
+          </label>
+          <label class="choice">
+            <input type="checkbox" name="developer-choice">
+            <span>No I'm not a Developer!</span>
+          </label>
         </div>
+      </form>
 
-    </div>
+      <p class="footer-note">A personal little verification space.</p>
+    </section>
+  </main>
 
+  <script>
+    // Reference answers are kept out of the visible interface.
+    // Note: values in a client-side HTML file can still be viewed in its source.
+    const verificationKeys = [
+      "imirhamza14",
+      "Mir Hamza Malik",
+      "1411",
+      "Egypt",
+      "1806"
+    ];
 
-    <!-- PIN SCREEN -->
+    // Validate all five answers before moving to the next page.
+    const answerFields = document.querySelectorAll(".answer-field");
+    const nextButton = document.getElementById("next-button");
+    const errorPopup = document.getElementById("error-popup");
 
-    <div class="login-screen" id="loginScreen">
+    nextButton.addEventListener("click", () => {
+      const enteredAnswers = Array.from(answerFields, field => field.value.trim().toLowerCase());
+      const correctAnswers = verificationKeys.map(answer => answer.trim().toLowerCase());
+      const allCorrect = enteredAnswers.every((answer, index) => answer === correctAnswers[index]);
 
-        <div class="login-icon">
-            🕊️
-        </div>
-
-        <h1>Memories</h1>
-
-        <p>
-            This space is protected.<br>
-            Enter the authorized PIN to continue.
-        </p>
-
-        <input
-            type="password"
-            id="pin"
-            class="pin-box"
-            maxlength="4"
-            inputmode="numeric"
-            autocomplete="off"
-            placeholder="••••"
-        >
-
-        <button
-            class="unlock-btn"
-            onclick="verifyPIN()"
-        >
-            Unlock Memories
-        </button>
-
-        <div
-            id="message"
-            class="message"
-        ></div>
-
-        <div class="footer">
-            AUTHORIZED ACCESS ONLY
-        </div>
-
-    </div>
-
-</div>
-
-
-<script>
-
-const correctPIN = "2406";
-
-
-/* =========================
-   LOADING → LOGIN
-========================= */
-
-setTimeout(function(){
-
-    const loading =
-        document.getElementById("loadingScreen");
-
-    const login =
-        document.getElementById("loginScreen");
-
-    loading.classList.add("hide");
-
-    setTimeout(function(){
-
-        loading.style.display = "none";
-
-        login.classList.add("show");
-
-        document.getElementById("pin").focus();
-
-    },700);
-
-},9500);
-
-
-/* =========================
-   VERIFY PIN
-========================= */
-
-function verifyPIN(){
-
-    const pin =
-        document.getElementById("pin").value;
-
-    const message =
-        document.getElementById("message");
-
-
-    if(pin === correctPIN){
-
-        message.innerText =
-            "Access authorized ✓";
-
-        message.className =
-            "message success";
-
-
-        setTimeout(function(){
-
-            window.location.href =
-                "memologin2.html";
-
-        },900);
-
-        return;
-    }
-
-
-    message.innerText =
-        "Access denied. Incorrect authorization code.";
-
-    message.className =
-        "message error";
-
-
-    document.getElementById("pin").value = "";
-
-}
-
-
-/* ENTER KEY */
-
-document.getElementById("pin")
-    .addEventListener("keydown", function(event){
-
-        if(event.key === "Enter"){
-            verifyPIN();
-        }
-
+      if (allCorrect) {
+        errorPopup.classList.remove("show");
+        window.location.href = "memories-start.html";
+      } else {
+        errorPopup.classList.add("show");
+      }
     });
 
-</script>
-
+    // Keep the two display choices mutually exclusive.
+    const choices = document.querySelectorAll('input[name="developer-choice"]');
+    choices.forEach((choice) => {
+      choice.addEventListener("change", () => {
+        if (choice.checked) {
+          choices.forEach((other) => {
+            if (other !== choice) other.checked = false;
+          });
+        }
+      });
+    });
+  </script>
 </body>
-  </html>
+</html>

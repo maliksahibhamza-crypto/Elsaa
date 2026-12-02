@@ -1,355 +1,319 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#e65396">
+  <title>Developer Verification</title>
+  <style>
+    :root {
+      --pink: #e65396;
+      --pink-dark: #d94387;
+      --pink-soft: #fff1f7;
+      --pink-line: #f2c7da;
+      --ink: #30242d;
+      --muted: #a49ba2;
+      --white: #ffffff;
+      --pink-shadow: rgba(230, 83, 150, .18);
+    }
 
-    <title>Happy One Year of Us ❤️</title>
+    * { box-sizing: border-box; }
 
-    <!-- Stylish Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    html, body {
+      min-height: 100%;
+      margin: 0;
+    }
 
-    <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
+    body {
+      background: var(--white);
+      color: var(--ink);
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
 
-        body {
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 25px;
-            font-family: "Montserrat", sans-serif;
-            background:
-                radial-gradient(circle at 15% 20%, rgba(255,255,255,0.35), transparent 25%),
-                radial-gradient(circle at 85% 80%, rgba(255,255,255,0.25), transparent 25%),
-                linear-gradient(135deg, #ffd6e7, #f8a8c8, #e987b1);
-            overflow-x: hidden;
-        }
+    .page {
+      width: 100%;
+      min-height: 100svh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 38px 22px 48px;
+    }
 
-        .page {
-            width: 100%;
-            max-width: 520px;
-            padding: 38px 25px 32px;
-            border: 1px solid rgba(255,255,255,0.55);
-            border-radius: 28px;
-            background: rgba(255,255,255,0.20);
-            backdrop-filter: blur(18px);
-            -webkit-backdrop-filter: blur(18px);
-            box-shadow:
-                0 20px 55px rgba(130, 40, 80, 0.20),
-                inset 0 1px 0 rgba(255,255,255,0.55);
-            text-align: center;
-        }
+    .content {
+      width: min(100%, 440px);
+      text-align: center;
+    }
 
-        .heart {
-            width: 62px;
-            height: 62px;
-            margin: 0 auto 18px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: 50%;
-            background: rgba(255,255,255,0.40);
-            border: 1px solid rgba(255,255,255,0.65);
-            box-shadow: 0 10px 30px rgba(150, 40, 90, 0.15);
-            font-size: 29px;
-        }
+    .eyebrow {
+      margin: 0 0 14px;
+      color: var(--pink);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+    }
 
-        h1 {
-            font-family: "Cormorant Garamond", serif;
-            color: #7d214b;
-            font-size: 38px;
-            font-weight: 700;
-            letter-spacing: -0.5px;
-            margin-bottom: 10px;
-        }
+    h1 {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(35px, 9vw, 49px);
+      line-height: 1.08;
+      font-weight: 700;
+      letter-spacing: -1.8px;
+    }
 
-        .subtitle {
-            font-family: "Montserrat", sans-serif;
-            color: #713b54;
-            font-size: 14px;
-            line-height: 1.7;
-            margin-bottom: 30px;
-        }
+    h1 span {
+      color: var(--pink);
+      font-style: italic;
+      font-weight: 500;
+    }
 
-        .form-box {
-            display: flex;
-            flex-direction: column;
-            gap: 15px;
-        }
+    .subtitle {
+      margin: 15px 0 30px;
+      color: #a39aa1;
+      font-size: 14px;
+      line-height: 1.7;
+    }
 
-        .input-box {
-            width: 100%;
-            height: 57px;
-            padding: 0 18px;
-            border: 1px solid rgba(255,255,255,0.75);
-            border-radius: 17px;
-            outline: none;
-            background: rgba(255,255,255,0.78);
-            color: #5c2340;
-            font-family: "Montserrat", sans-serif;
-            font-size: 14px;
-            font-weight: 500;
-            box-shadow:
-                0 8px 22px rgba(120, 30, 70, 0.08),
-                inset 0 1px 2px rgba(255,255,255,0.8);
-            transition: all 0.25s ease;
-        }
+    .fields {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      width: 100%;
+    }
 
-        .input-box::placeholder {
-            color: #9a637b;
-            opacity: 1;
-            font-family: "Montserrat", sans-serif;
-            font-weight: 500;
-        }
+    .answer-field {
+      width: 100%;
+      height: 52px;
+      min-width: 0;
+      border: 1px solid var(--pink-line);
+      border-radius: 13px;
+      background: #fffafd;
+      color: var(--ink);
+      padding: 0 15px;
+      text-align: center;
+      outline: none;
+      font: 500 14px/1.2 Inter, "Segoe UI", Arial, sans-serif;
+      transition: border-color .2s ease, box-shadow .2s ease, background .2s ease;
+    }
 
-        .input-box:focus {
-            border-color: rgba(180, 55, 110, 0.55);
-            background: rgba(255,255,255,0.95);
-            box-shadow:
-                0 0 0 4px rgba(210, 91, 140, 0.12),
-                0 10px 28px rgba(120, 30, 70, 0.12);
-            transform: translateY(-1px);
-        }
+    .answer-field::placeholder {
+      color: #b77e9a;
+      opacity: 1;
+      font-size: clamp(10px, 2.8vw, 13px);
+      font-weight: 600;
+      letter-spacing: .05px;
+    }
 
-        .next-btn {
-            width: 100%;
-            height: 56px;
-            margin-top: 8px;
-            border: none;
-            border-radius: 17px;
-            background: linear-gradient(135deg, #b93670, #d95b91);
-            color: white;
-            font-family: "Montserrat", sans-serif;
-            font-size: 15px;
-            font-weight: 700;
-            letter-spacing: 0.2px;
-            cursor: pointer;
-            box-shadow: 0 12px 25px rgba(150, 35, 85, 0.25);
-            transition: all 0.25s ease;
-        }
+    .answer-field:focus {
+      background: #fff;
+      border-color: var(--pink);
+      box-shadow: 0 0 0 3px rgba(230, 83, 150, .10);
+    }
 
-        .next-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 15px 30px rgba(150, 35, 85, 0.30);
-        }
+    .choices {
+      margin-top: 25px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 15px;
+      padding: 0 5px;
+    }
 
-        .next-btn:active {
-            transform: translateY(0);
-        }
+    .choice {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      color: #8f858d;
+      font-size: 13px;
+      line-height: 1.4;
+      cursor: pointer;
+      user-select: none;
+      text-align: left;
+    }
 
-        /* Wrong Details Bubble */
-        .error-bubble {
-            position: fixed;
-            left: 50%;
-            bottom: 28px;
-            transform: translate(-50%, 25px);
-            width: calc(100% - 40px);
-            max-width: 390px;
-            padding: 17px 20px;
-            border-radius: 18px;
-            background: rgba(255,255,255,0.94);
-            border: 1px solid rgba(255,255,255,0.9);
-            box-shadow: 0 15px 40px rgba(100, 20, 55, 0.20);
-            color: #71304f;
-            opacity: 0;
-            pointer-events: none;
-            transition: all 0.35s ease;
-            z-index: 10;
-        }
+    .choice input {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 17px;
+      height: 17px;
+      flex: 0 0 17px;
+      margin: 0;
+      border: 1.5px solid #d8cbd2;
+      border-radius: 5px;
+      background: #fff;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: .18s ease;
+    }
 
-        .error-bubble.show {
-            opacity: 1;
-            transform: translate(-50%, 0);
-        }
+    .choice input:checked {
+      border-color: var(--pink);
+      background: var(--pink);
+    }
 
-        .error-title {
-            font-family: "Cormorant Garamond", serif;
-            font-size: 21px;
-            font-weight: 700;
-            margin-bottom: 4px;
-        }
+    .choice input:checked::after {
+      content: "";
+      width: 7px;
+      height: 4px;
+      border-left: 2px solid white;
+      border-bottom: 2px solid white;
+      transform: rotate(-45deg) translateY(-1px);
+    }
 
-        .error-text {
-            font-family: "Montserrat", sans-serif;
-            font-size: 12px;
-            line-height: 1.6;
-        }
+    .next-button {
+      width: 100%;
+      height: 52px;
+      margin-top: 25px;
+      border: 0;
+      border-radius: 13px;
+      background: var(--pink);
+      color: #fff;
+      font: 700 14px Inter, "Segoe UI", Arial, sans-serif;
+      letter-spacing: .3px;
+      cursor: pointer;
+      box-shadow: 0 8px 18px var(--pink-shadow);
+      transition: transform .18s ease, background .18s ease, box-shadow .18s ease;
+    }
 
-        @media (max-width: 480px) {
+    .next-button:hover {
+      background: var(--pink-dark);
+      box-shadow: 0 10px 22px var(--pink-shadow);
+    }
 
-            body {
-                padding: 16px;
-            }
+    .next-button:active { transform: scale(.98); }
 
-            .page {
-                padding: 32px 19px 25px;
-                border-radius: 24px;
-            }
+    .popup-bubble {
+      display: none;
+      position: relative;
+      margin: 18px auto 0;
+      padding: 13px 16px;
+      width: fit-content;
+      max-width: 100%;
+      border: 1px solid var(--pink-line);
+      border-radius: 14px;
+      background: var(--pink-soft);
+      color: var(--pink-dark);
+      font-size: 13px;
+      line-height: 1.5;
+      box-shadow: 0 7px 18px var(--pink-shadow);
+      animation: bubble-in .22s ease-out;
+    }
 
-            h1 {
-                font-size: 34px;
-            }
+    .popup-bubble::before {
+      content: "";
+      position: absolute;
+      top: -7px;
+      left: 50%;
+      width: 12px;
+      height: 12px;
+      background: var(--pink-soft);
+      border-top: 1px solid var(--pink-line);
+      border-left: 1px solid var(--pink-line);
+      transform: translateX(-50%) rotate(45deg);
+    }
 
-            .subtitle {
-                font-size: 13px;
-            }
-        }
-    </style>
+    .popup-bubble.show { display: block; }
+
+    @keyframes bubble-in {
+      from { opacity: 0; transform: translateY(6px) scale(.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .footer-note {
+      margin: 28px 0 0;
+      color: #b0a7ae;
+      font-size: 11px;
+      line-height: 1.6;
+    }
+
+    @media (max-width: 360px) {
+      .page { padding-inline: 16px; }
+      .answer-field { height: 50px; padding-inline: 9px; }
+      .answer-field::placeholder { font-size: 10px; }
+      .choices { padding-inline: 2px; }
+    }
+  </style>
 </head>
-
 <body>
+  <main class="page">
+    <section class="content" aria-labelledby="page-title">
+      <p class="eyebrow">A little space, just for you</p>
+      <h1 id="page-title">Developer <span>verification.</span></h1>
+      <p class="subtitle">A few details, just to make sure.</p>
 
-    <main class="page">
-
-        <div class="heart">❤️</div>
-
-        <h1>Happy One Year of Us</h1>
-
-        <p class="subtitle">
-            Before we continue, let's see if you remember
-            a few little details from the beginning. 💗
-        </p>
-
-        <div class="form-box">
-
-            <input
-                type="text"
-                id="dateInput"
-                class="input-box"
-                placeholder="Enter the date we met"
-                autocomplete="off"
-            >
-
-            <input
-                type="text"
-                id="placeInput"
-                class="input-box"
-                placeholder="Enter the place we met"
-                autocomplete="off"
-            >
-
-            <input
-                type="text"
-                id="nameInput"
-                class="input-box"
-                placeholder="Enter the name we decided for us"
-                autocomplete="off"
-            >
-
-            <button class="next-btn" onclick="checkAnswers()">
-                Next →
-            </button>
-
+      <form autocomplete="off" onsubmit="return false;">
+        <div class="fields">
+          <input class="answer-field" type="text" placeholder="Username of Developer" aria-label="Username of Developer" spellcheck="false">
+          <input class="answer-field" type="text" placeholder="Full Name Of Developer" aria-label="Full Name Of Developer" spellcheck="false">
+          <input class="answer-field" type="text" placeholder="Developer birthday (dd.mm)" aria-label="Developer birthday (dd.mm)" spellcheck="false">
+          <input class="answer-field" type="text" placeholder="Developer Fvrt Country" aria-label="Developer Fvrt Country" spellcheck="false">
+          <input class="answer-field" type="text" placeholder="Enter The Developer Code (dd.mm)" aria-label="Enter The Developer Code (dd.mm)" spellcheck="false">
         </div>
 
-    </main>
-
-
-    <!-- Wrong Details Bubble -->
-    <div id="errorBubble" class="error-bubble">
-
-        <div class="error-title">
-            Wrong Details 💭
+        <button class="next-button" type="button" id="next-button">Next</button>
+        <div class="popup-bubble" id="error-popup" role="alert" aria-live="polite">
+          One or more answers are incorrect. Please check and try again.
         </div>
 
-        <div class="error-text">
-            Hmm... some details don't match.
-            Try again. ❤️
+        <div class="choices" role="group" aria-label="Developer selection">
+          <label class="choice">
+            <input type="checkbox" name="developer-choice">
+            <span>Are U Developer?</span>
+          </label>
+          <label class="choice">
+            <input type="checkbox" name="developer-choice">
+            <span>No I'm not a Developer!</span>
+          </label>
         </div>
+      </form>
 
-    </div>
+      <p class="footer-note">A personal little verification space.</p>
+    </section>
+  </main>
 
+  <script>
+    // Reference answers are kept out of the visible interface.
+    // Note: values in a client-side HTML file can still be viewed in its source.
+    const verificationKeys = [
+      "imirhamza14",
+      "Mir Hamza Malik",
+      "1411",
+      "Egypt",
+      "1806"
+    ];
 
-    <script>
+    // Validate all five answers before moving to the next page.
+    const answerFields = document.querySelectorAll(".answer-field");
+    const nextButton = document.getElementById("next-button");
+    const errorPopup = document.getElementById("error-popup");
 
-        function checkAnswers() {
+    nextButton.addEventListener("click", () => {
+      const enteredAnswers = Array.from(answerFields, field => field.value.trim().toLowerCase());
+      const correctAnswers = verificationKeys.map(answer => answer.trim().toLowerCase());
+      const allCorrect = enteredAnswers.every((answer, index) => answer === correctAnswers[index]);
 
-            const date = document.getElementById("dateInput").value
-                .trim()
-                .toLowerCase();
+      if (allCorrect) {
+        errorPopup.classList.remove("show");
+        window.location.href = "anniversary2.html";
+      } else {
+        errorPopup.classList.add("show");
+      }
+    });
 
-            const place = document.getElementById("placeInput").value
-                .trim()
-                .toLowerCase();
-
-            const name = document.getElementById("nameInput").value
-                .trim()
-                .toLowerCase();
-
-
-            const correctDate = "18 june";
-            const correctPlace = "gangster life";
-            const correctName = "hazel";
-
-
-            if (
-                date === correctDate &&
-                place === correctPlace &&
-                name === correctName
-            ) {
-
-                showSuccess();
-
-            } else {
-
-                showError();
-
-            }
+    // Keep the two display choices mutually exclusive.
+    const choices = document.querySelectorAll('input[name="developer-choice"]');
+    choices.forEach((choice) => {
+      choice.addEventListener("change", () => {
+        if (choice.checked) {
+          choices.forEach((other) => {
+            if (other !== choice) other.checked = false;
+          });
         }
-
-
-        function showError() {
-
-            const bubble = document.getElementById("errorBubble");
-
-            bubble.innerHTML = `
-                <div class="error-title">
-                    Wrong Details 💭
-                </div>
-
-                <div class="error-text">
-                    Hmm... some details don't match.
-                    Try again. ❤️
-                </div>
-            `;
-
-            bubble.classList.add("show");
-
-            setTimeout(function() {
-                bubble.classList.remove("show");
-            }, 2800);
-        }
-
-
-        function showSuccess() {
-
-            const bubble = document.getElementById("errorBubble");
-
-            bubble.innerHTML = `
-                <div class="error-title">
-                    Details Matched 💗
-                </div>
-
-                <div class="error-text">
-                    Perfect. You remembered them all. ✨
-                </div>
-            `;
-
-            bubble.classList.add("show");
-
-            setTimeout(function() {
-                window.location.href = "anniversary2.html";
-            }, 2500);
-        }
-
-    </script>
-
+      });
+    });
+  </script>
 </body>
 </html>
